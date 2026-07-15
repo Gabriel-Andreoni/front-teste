@@ -1,0 +1,57 @@
+---
+/**
+ * Archive pagination reproducing paginate_links() semantics: prev/next,
+ * first/last, current page and "…" gaps (end_size=1, mid_size=2).
+ */
+interface Props {
+  current: number;
+  total: number;
+  /** archive base path, e.g. /category/uncategorized/ */
+  base: string;
+}
+const { current, total, base } = Astro.props;
+const pageHref = (n: number) => (n <= 1 ? base : `${base}page/${n}/`);
+
+const items: (number | 'dots')[] = [];
+let lastAdded = 0;
+for (let n = 1; n <= total; n++) {
+  const inWindow = n === 1 || n === total || Math.abs(n - current) <= 2;
+  if (inWindow) {
+    if (lastAdded && n - lastAdded > 1) items.push('dots');
+    items.push(n);
+    lastAdded = n;
+  }
+}
+
+const pageClass =
+  'flex h-10 min-w-10 items-center justify-center rounded-md px-3 font-accent text-sm font-medium transition-colors';
+---
+{total > 1 && (
+  <nav aria-label="Paginação" class="mt-12">
+    <ul class="flex flex-wrap items-center justify-center gap-2">
+      {current > 1 && (
+        <li>
+          <a class={`${pageClass} bg-brand-100 text-ink hover:bg-brand-500 hover:text-white`} href={pageHref(current - 1)}>
+            &lsaquo; Anterior
+          </a>
+        </li>
+      )}
+      {items.map((it) =>
+        it === 'dots' ? (
+          <li><span class={`${pageClass} text-muted`}>&hellip;</span></li>
+        ) : it === current ? (
+          <li><span aria-current="page" class={`${pageClass} bg-brand-500 text-white`}>{it}</span></li>
+        ) : (
+          <li><a class={`${pageClass} bg-brand-100 text-ink hover:bg-brand-500 hover:text-white`} href={pageHref(it)}>{it}</a></li>
+        ),
+      )}
+      {current < total && (
+        <li>
+          <a class={`${pageClass} bg-brand-100 text-ink hover:bg-brand-500 hover:text-white`} href={pageHref(current + 1)}>
+            Próxima &rsaquo;
+          </a>
+        </li>
+      )}
+    </ul>
+  </nav>
+)}

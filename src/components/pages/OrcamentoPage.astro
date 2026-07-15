@@ -1,0 +1,166 @@
+---
+/**
+ * /orcamento/ — budget request form (originally Gravity Forms id 2).
+ *
+ * The field definition is extracted from the captured page into
+ * src/data/orcamento-form.json. Markup keeps the Gravity Forms hooks the
+ * conditional-logic engine relies on (form #gform_2, containers #field_2_N,
+ * inputs named input_N / input_N.M — see src/scripts/gform-logic.ts).
+ * Submission is intercepted client-side (no backend).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../layout/PageBanner.astro';
+import form from '../../data/orcamento-form.json';
+
+interface Props {
+  page: { path: string; seo: any; bannerTitle: string | null; bannerSubtitle: string | null };
+}
+const { page } = Astro.props;
+
+type Choice = { value: string; name: string; label: string; image: string | null };
+type Field = {
+  id: number;
+  type: string;
+  label: string;
+  required: boolean;
+  desc?: string;
+  choices?: Choice[];
+  inputs?: { name: string; label: string }[];
+};
+const fields = form.fields as Field[];
+
+const isMeasure = (f: Field) => f.type === 'text' && /\((m)\)|^(Largura|Comprimento|Altura|Lado|Diâmetro|Raio)/.test(f.label);
+---
+<BaseLayout seo={page.seo} path={page.path}>
+  <PageBanner title={page.bannerTitle ?? 'Orçamento'} subtitle={page.bannerSubtitle} />
+
+  <section class="flex-1 bg-brand-50 py-16">
+    <div class="container-site max-w-4xl">
+      <div class="rounded-2xl bg-white p-6 shadow-card sm:p-10">
+        <p class="mb-8 leading-relaxed text-muted">
+          Preencha os dados abaixo e retornaremos com um orçamento sem compromisso. Os campos exibidos se ajustam ao
+          produto escolhido.
+        </p>
+
+        <form id="gform_2" method="post" action={page.path} enctype="multipart/form-data" data-static-form novalidate>
+          <div class="grid gap-6 sm:grid-cols-2">
+            {fields.map((f) => {
+              if (f.type === 'section') {
+                return (
+                  <div id={`field_2_${f.id}`} class="mt-4 border-b-2 border-brand-200 pb-2 sm:col-span-2">
+                    <h2 class="font-display text-xl font-semibold text-brand-700">{f.label}</h2>
+                  </div>
+                );
+              }
+
+              if (f.type === 'text' || f.type === 'email' || f.type === 'phone') {
+                const inputType = f.type === 'email' ? 'email' : f.type === 'phone' ? 'tel' : 'text';
+                return (
+                  <div id={`field_2_${f.id}`} class={isMeasure(f) ? '' : 'sm:col-span-2'}>
+                    <label class="form-label" for={`input_2_${f.id}`}>
+                      {f.label}{f.required && <span class="text-brand-600"> *</span>}
+                    </label>
+                    <input id={`input_2_${f.id}`} type={inputType} name={`input_${f.id}`} required={f.required} class="form-input" />
+                  </div>
+                );
+              }
+
+              if (f.type === 'address') {
+                return (
+                  <fieldset id={`field_2_${f.id}`} class="sm:col-span-2">
+                    <legend class="form-label">
+                      {f.label}{f.required && <span class="text-brand-600"> *</span>}
+                    </legend>
+                    <div class="grid grid-cols-[minmax(0,1fr)_100px] gap-4">
+                      {f.inputs?.map((inp) => (
+                        <div>
+                          <input
+                            type="text"
+                            name={inp.name}
+                            aria-label={inp.label}
+                            placeholder={inp.label}
+                            required={f.required}
+                            class="form-input"
+                          />
+                        </div>
+                      ))}
+                      <input type="hidden" name={`input_${f.id}.6`} value="Brazil" />
+                    </div>
+                  </fieldset>
+                );
+              }
+
+              if ((f.type === 'radio' || f.type === 'checkbox') && f.choices) {
+                const inputKind: 'radio' | 'checkbox' = f.type === 'radio' ? 'radio' : 'checkbox';
+                const hasImages = f.choices.some((c) => c.image);
+                return (
+                  <fieldset id={`field_2_${f.id}`} class="sm:col-span-2">
+                    <legend class="form-label">
+                      {f.label}{f.required && <span class="text-brand-600"> *</span>}
+                    </legend>
+                    {hasImages ? (
+                      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                        {f.choices.map((c) => (
+                          <label class="group cursor-pointer overflow-hidden rounded-lg border-2 border-brand-100 bg-white transition-all has-[:checked]:border-brand-500 has-[:checked]:shadow-card hover:border-brand-300">
+                            {c.image && <img src={c.image} alt={c.label} loading="lazy" class="aspect-[4/3] w-full object-cover" />}
+                            <span class="flex items-center gap-2 px-3 py-2.5">
+                              <input
+                                type={inputKind}
+                                name={c.name}
+                                value={c.value}
+                                class="h-4 w-4 shrink-0 accent-brand-600"
+                              />
+                              <span class="text-xs font-medium text-ink">{c.label}</span>
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                    ) : (
+                      <div class="flex flex-wrap gap-2.5">
+                        {f.choices.map((c) => (
+                          <label class="cursor-pointer rounded-full border-2 border-brand-200 bg-white px-4 py-2 text-sm font-medium text-ink-soft transition-all has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500 has-[:checked]:text-white hover:border-brand-400">
+                            <input type={inputKind} name={c.name} value={c.value} class="sr-only" />
+                            {c.label}
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </fieldset>
+                );
+              }
+
+              if (f.type === 'textarea') {
+                return (
+                  <div id={`field_2_${f.id}`} class="sm:col-span-2">
+                    <label class="form-label" for={`input_2_${f.id}`}>{f.label}</label>
+                    <textarea id={`input_2_${f.id}`} name={`input_${f.id}`} rows="6" class="form-input"></textarea>
+                  </div>
+                );
+              }
+
+              if (f.type === 'fileupload') {
+                return (
+                  <div id={`field_2_${f.id}`} class="sm:col-span-2">
+                    <label class="form-label" for={`input_2_${f.id}`}>{f.label}</label>
+                    <input
+                      id={`input_2_${f.id}`}
+                      type="file"
+                      name={`input_${f.id}[]`}
+                      multiple
+                      class="block w-full cursor-pointer rounded-md border border-dashed border-brand-300 bg-brand-50 px-4 py-6 text-sm text-muted file:mr-4 file:rounded-md file:border-0 file:bg-brand-500 file:px-4 file:py-2 file:font-accent file:text-sm file:font-semibold file:text-white hover:file:bg-brand-700"
+                    />
+                    <p class="mt-1.5 text-xs text-muted">Fotos, plantas ou referências do projeto. Máx. 128 MB por arquivo.</p>
+                  </div>
+                );
+              }
+
+              return null;
+            })}
+          </div>
+
+          <button type="submit" class="btn-primary mt-10 w-full sm:w-auto">Solicitar Orçamento</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+/**
+ * Blog archive layout (category / tag / author / date archives): banner with
+ * archive title, post-card grid, pagination and sidebar.
+ */
+import BaseLayout from './BaseLayout.astro';
+import PageBanner from '../components/layout/PageBanner.astro';
+import Sidebar from '../components/layout/Sidebar.astro';
+import PostCard from '../components/sections/PostCard.astro';
+import Pagination from '../components/sections/Pagination.astro';
+import type { SeoData } from '../components/common/Seo.astro';
+
+interface Props {
+  seo: SeoData;
+  path: string;
+  bannerTitle: string;
+  bannerSubtitle?: string | null;
+  posts: any[];
+  current: number;
+  total: number;
+  base: string;
+}
+const { seo, path, bannerTitle, bannerSubtitle, posts, current, total, base } = Astro.props;
+---
+<BaseLayout seo={seo} path={path}>
+  <PageBanner title={bannerTitle} subtitle={bannerSubtitle} />
+  <div class="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+    <div>
+      <div class="grid gap-8 md:grid-cols-2">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+      <Pagination current={current} total={total} base={base} />
+    </div>
+    <Sidebar />
+  </div>
+</BaseLayout>

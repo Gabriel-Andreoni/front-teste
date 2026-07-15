@@ -1,0 +1,608 @@
+{
+  "formId": 2,
+  "logic": {
+    "9": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "11": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ],
+        "enabled": true
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "12": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          },
+          {
+            "fieldId": "11",
+            "operator": "isnot",
+            "value": "Telha Cerâmica"
+          }
+        ],
+        "enabled": true
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "13": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          },
+          {
+            "fieldId": "11",
+            "operator": "is",
+            "value": "Telha Cerâmica"
+          }
+        ],
+        "enabled": true
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "14": {
+      "field": {
+        "actionType": "show",
+        "logicType": "any",
+        "rules": [
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Pirâmide"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "Piramidal"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "Piramidal 4 pés"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "15": {
+      "field": {
+        "actionType": "show",
+        "logicType": "any",
+        "rules": [
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Cogumelo"
+          },
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Personalizado"
+          },
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Carrossel"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "Hexagonal"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "Personalizado"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "16": {
+      "field": {
+        "actionType": "show",
+        "logicType": "any",
+        "rules": [
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Canto"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "De canto telhas"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "18": {
+      "field": {
+        "actionType": "show",
+        "logicType": "any",
+        "rules": [
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Quatro Águas"
+          },
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Oval Dois Pés"
+          },
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Personalizado"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "Retangular"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "Personalizado"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "19": {
+      "field": {
+        "actionType": "show",
+        "logicType": "any",
+        "rules": [
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Quatro Águas"
+          },
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Oval Dois Pés"
+          },
+          {
+            "fieldId": "12",
+            "operator": "is",
+            "value": "Personalizado"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "Retangular"
+          },
+          {
+            "fieldId": "13",
+            "operator": "is",
+            "value": "Personalizado"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "20": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ],
+        "enabled": true
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Quiosque"
+          }
+        ]
+      }
+    },
+    "21": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Deck"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Deck"
+          }
+        ]
+      }
+    },
+    "23": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Deck"
+          }
+        ],
+        "enabled": true
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Deck"
+          }
+        ]
+      }
+    },
+    "27": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "23",
+            "operator": "is",
+            "value": "Suspenso"
+          }
+        ],
+        "enabled": true
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Deck"
+          }
+        ]
+      }
+    },
+    "28": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Pergolado"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Pergolado"
+          }
+        ]
+      }
+    },
+    "31": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Playground"
+          }
+        ],
+        "enabled": true
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Playground"
+          }
+        ],
+        "enabled": true
+      }
+    },
+    "37": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Espaço Pet"
+          }
+        ],
+        "enabled": true
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Espaço Pet"
+          }
+        ],
+        "enabled": true
+      }
+    },
+    "39": {
+      "field": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Palha de Forração"
+          }
+        ]
+      },
+      "nextButton": null,
+      "section": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "7",
+            "operator": "is",
+            "value": "Palha de Forração"
+          }
+        ]
+      }
+    }
+  },
+  "dependents": {
+    "9": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20
+    ],
+    "11": [
+      11
+    ],
+    "12": [
+      12
+    ],
+    "13": [
+      13
+    ],
+    "14": [
+      14
+    ],
+    "15": [
+      15
+    ],
+    "16": [
+      16
+    ],
+    "18": [
+      18
+    ],
+    "19": [
+      19
+    ],
+    "20": [
+      20
+    ],
+    "21": [
+      21,
+      23,
+      27,
+      24,
+      25,
+      26
+    ],
+    "23": [
+      23
+    ],
+    "27": [
+      27
+    ],
+    "28": [
+      28,
+      41,
+      29,
+      30
+    ],
+    "31": [
+      31,
+      36
+    ],
+    "37": [
+      37,
+      38
+    ],
+    "39": [
+      39
+    ]
+  },
+  "defaults": {
+    "5": {
+      "5.1": "",
+      "5.2": "",
+      "5.3": "",
+      "5.4": "",
+      "5.5": "",
+      "5.6": "Brazil"
+    }
+  }
+}

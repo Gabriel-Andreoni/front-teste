@@ -1,0 +1,83 @@
+---
+/**
+ * Catch-all route generating every migrated URL:
+ *  - content pages      (/empresa/, /quiosques/quiosques-sape/, …)
+ *  - blog posts         (/deck-de-madeira/, …)
+ *  - archives           (/category/x/, /tag/x/, /author/x/, /YYYY/MM/ + pagination)
+ *
+ * Archive pages are rebuilt from crawl snapshots so the post ordering and
+ * pagination match the original site exactly.
+ */
+import { getCollection } from 'astro:content';
+import PostLayout from '../layouts/PostLayout.astro';
+import ArchiveLayout from '../layouts/ArchiveLayout.astro';
+import ProductPage from '../components/pages/ProductPage.astro';
+import QuiosquesPage from '../components/pages/QuiosquesPage.astro';
+import EmpresaPage from '../components/pages/EmpresaPage.astro';
+import ContatoPage from '../components/pages/ContatoPage.astro';
+import OrcamentoPage from '../components/pages/OrcamentoPage.astro';
+import pagesData from '../data/pages.json';
+import archiveSnapshots from '../data/archives-snapshots.json';
+
+const PAGE_COMPONENTS: Record<string, any> = {
+  empresa: EmpresaPage,
+  contato: ContatoPage,
+  orcamento: OrcamentoPage,
+  quiosques: QuiosquesPage,
+};
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  const postByPath = new Map(posts.map((p) => [p.data.path, p.data]));
+
+  const paths: { params: { path: string }; props: Record<string, unknown> }[] = [];
+
+  // Content pages (homepage handled by src/pages/index.astro)
+  for (const page of pagesData) {
+    if (page.slug === 'index') continue;
+    paths.push({ params: { path: page.slug }, props: { type: 'page', page } });
+  }
+
+  // Blog posts
+  for (const post of posts) {
+    paths.push({ params: { path: post.data.slug }, props: { type: 'post', post: post.data } });
+  }
+
+  // Archives, from crawl snapshots
+  const totals = new Map<string, number>();
+  const parsed = archiveSnapshots.map((snap) => {
+    const m = snap.path.match(/^(.*?)(?:page\/(\d+)\/)?$/);
+    const base = m?.[1] ?? snap.path;
+    const current = m?.[2] ? parseInt(m[2], 10) : 1;
+    totals.set(base, Math.max(totals.get(base) ?? 1, current));
+    return { snap, base, current };
+  });
+  for (const { snap, base, current } of parsed) {
+    const archivePosts = snap.cardPaths.map((p: string) => postByPath.get(p)).filter(Boolean);
+    paths.push({
+      params: { path: snap.path.replace(/^\/|\/$/g, '') },
+      props: { type: 'archive', snap, base, current, total: totals.get(base) ?? 1, archivePosts },
+    });
+  }
+
+  return paths;
+}
+
+const { type, page, post, snap, base, current, total, archivePosts } = Astro.props as any;
+const path = '/' + Astro.params.path + '/';
+const PageComponent = type === 'page' ? (PAGE_COMPONENTS[page.slug] ?? ProductPage) : null;
+---
+{type === 'page' && <PageComponent page={page} />}
+{type === 'post' && <PostLayout post={post} />}
+{type === 'archive' && (
+  <ArchiveLayout
+    seo={snap.seo}
+    path={path}
+    bannerTitle={snap.bannerTitle}
+    bannerSubtitle={snap.bannerSubtitle}
+    posts={archivePosts}
+    current={current}
+    total={total}
+    base={base}
+  />
+)}

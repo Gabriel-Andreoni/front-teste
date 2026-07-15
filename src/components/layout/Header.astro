@@ -1,0 +1,35 @@
+---
+/**
+ * Site header: contact topbar, logo, main navigation (React island) and the
+ * "Orçamento" CTA. The nav row is sticky; on the homepage it starts
+ * transparent over the hero and gains a solid background on scroll
+ * (handled inside MainNav).
+ */
+import Icon from '../common/Icon.astro';
+import MainNav from '../navigation/MainNav';
+import site from '../../data/site-metadata.json';
+
+interface Props {
+  currentPath: string;
+  transparent?: boolean;
+}
+const { currentPath, transparent = false } = Astro.props;
+---
+<header>
+  <!-- Topbar -->
+  <div class="bg-brand-950 text-brand-100">
+    <div class="container-site flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-2 text-xs sm:justify-start sm:text-sm">
+      <a href={`mailto:${site.contact.email}`} class="inline-flex items-center gap-2 transition-colors hover:text-white">
+        <Icon name="envelope" class="h-3.5 w-3.5 text-brand-400" />
+        {site.contact.email}
+      </a>
+      <a href="/contato/" class="inline-flex items-center gap-2 transition-colors hover:text-white">
+        <Icon name="map-marker" class="h-3.5 w-3.5 text-brand-400" />
+        {site.contact.address}
+      </a>
+    </div>
+  </div>
+
+  <!-- Main bar: logo + nav + CTA (sticky behaviour lives in MainNav) -->
+  <MainNav client:load currentPath={currentPath} transparent={transparent} />
+</header>

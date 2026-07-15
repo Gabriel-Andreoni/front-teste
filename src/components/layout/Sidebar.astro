@@ -1,0 +1,83 @@
+---
+/**
+ * Blog sidebar: search, recent posts (from the content collection) and the
+ * tag cloud. The search form performs a GET to "/?s=" like WordPress did;
+ * site search is not implemented in the static build (kept for parity).
+ */
+import { getCollection } from 'astro:content';
+import Icon from '../common/Icon.astro';
+
+const posts = await getCollection('posts');
+const recent = posts
+  .map((p) => p.data)
+  .sort((a, b) => (b.datePublished ?? '').localeCompare(a.datePublished ?? ''))
+  .slice(0, 5);
+
+const tags = [
+  { label: 'Forração de palha para pergolados', href: '/tag/forracao-de-palha-para-pergolados/' },
+  { label: 'Forro de palha sintética', href: '/tag/forro-de-palha-sintetica/' },
+  { label: 'Forros para pergolados', href: '/tag/forros-para-pergolados/' },
+  { label: 'MV', href: '/tag/mv/' },
+];
+---
+<aside class="space-y-10 lg:sticky lg:top-24">
+  <div>
+    <h2 class="mb-4 font-display text-lg font-semibold text-ink">Pesquisar</h2>
+    <form role="search" method="get" action="/" class="flex gap-2">
+      <label class="sr-only" for="sidebar-search">Pesquisar</label>
+      <input
+        id="sidebar-search"
+        type="search"
+        name="s"
+        required
+        placeholder="Digite uma palavra-chave"
+        class="form-input py-2.5"
+      />
+      <button type="submit" aria-label="Pesquisar" class="btn-primary shrink-0 px-4 py-2.5">
+        <Icon name="search" class="h-4 w-4" />
+      </button>
+    </form>
+  </div>
+
+  <div>
+    <h2 class="mb-4 font-display text-lg font-semibold text-ink">Posts Recentes</h2>
+    <ul class="space-y-4">
+      {recent.map((post) => (
+        <li>
+          <a href={post.path} class="group flex items-start gap-3">
+            {post.cardImage && (
+              <img
+                src={post.cardImage}
+                alt=""
+                width="64"
+                height="64"
+                loading="lazy"
+                class="h-16 w-16 shrink-0 rounded-md object-cover"
+              />
+            )}
+            <span>
+              <span class="block text-sm font-medium leading-snug text-ink transition-colors group-hover:text-brand-600">
+                {post.title}
+              </span>
+              <time class="mt-1 block text-xs text-muted">{post.dateDisplay}</time>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div>
+    <h2 class="mb-4 font-display text-lg font-semibold text-ink">Tags</h2>
+    <div class="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <a
+          href={tag.href}
+          class="rounded-full bg-brand-100 px-3 py-1.5 text-xs font-medium text-brand-800 transition-colors hover:bg-brand-500 hover:text-white"
+        >
+          {tag.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</aside>

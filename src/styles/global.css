@@ -1,0 +1,113 @@
+/*
+ * MV Quiosques design system — Tailwind CSS v4.
+ * Replaces the mirrored WordPress/Elementor stylesheets entirely.
+ */
+@import './fonts.css';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  /* Brand palette extracted from the original Elementor design:
+     warm wood tan (#c0956a), dark wood brown (#865f37), cream surfaces. */
+  --color-brand-50: #faf5ef;
+  --color-brand-100: #f6f2ed;
+  --color-brand-200: #ece6de;
+  --color-brand-300: #ddc9ae;
+  --color-brand-400: #cfaf8c;
+  --color-brand-500: #c0956a;
+  --color-brand-600: #a97c50;
+  --color-brand-700: #865f37;
+  --color-brand-800: #6b4b2c;
+  --color-brand-900: #573d26;
+  --color-brand-950: #2f2114;
+
+  --color-ink: #151515;
+  --color-ink-soft: #3d3d3d;
+  --color-muted: #7b7a7a;
+  --color-whatsapp: #25d366;
+
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Roboto Slab', ui-serif, Georgia, serif;
+  --font-accent: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 10px 30px -12px rgb(47 33 20 / 0.25);
+  --shadow-header: 0 6px 24px -8px rgb(21 21 21 / 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink-soft antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Shared page container */
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons (.btn is the shared base; color variants build on it) */
+  .btn,
+  .btn-primary,
+  .btn-outline,
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-accent text-sm font-semibold uppercase tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+  }
+  .btn-primary {
+    @apply bg-brand-500 px-6 py-3 text-white hover:bg-brand-700;
+  }
+  .btn-outline {
+    @apply border-2 border-white/80 px-6 py-3 text-white hover:border-white hover:bg-white hover:text-ink;
+  }
+  .btn-dark {
+    @apply bg-ink px-6 py-3 text-white hover:bg-brand-700;
+  }
+
+  /* Section headings: small eyebrow + display title */
+  .section-eyebrow {
+    @apply mb-3 block font-accent text-sm font-semibold uppercase tracking-[0.2em] text-brand-600;
+  }
+  .section-title {
+    @apply font-display text-3xl font-semibold text-ink sm:text-4xl;
+  }
+
+  /* Form controls (contact + budget forms) */
+  .form-input {
+    @apply w-full rounded-md border border-brand-200 bg-white px-4 py-3 text-base text-ink placeholder:text-muted transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+  }
+  .form-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+}
+
+@layer utilities {
+  /* Legacy WordPress content helpers still present in raw post HTML */
+  .prose img.aligncenter,
+  .prose .aligncenter {
+    @apply mx-auto block;
+  }
+  .prose img.alignleft,
+  .prose .alignleft {
+    @apply float-left mr-6 mb-4;
+  }
+  .prose img.alignright,
+  .prose .alignright {
+    @apply float-right ml-6 mb-4;
+  }
+  .prose img {
+    @apply h-auto max-w-full rounded-lg;
+  }
+  .prose iframe {
+    @apply aspect-video h-auto w-full rounded-lg;
+  }
+  .clearfix-pro {
+    @apply clear-both;
+  }
+}

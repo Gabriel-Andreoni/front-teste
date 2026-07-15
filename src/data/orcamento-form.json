@@ -1,0 +1,679 @@
+{
+  "formId": 2,
+  "fields": [
+    {
+      "id": 1,
+      "type": "section",
+      "label": "Seus Dados",
+      "required": false
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "label": "Nome",
+      "required": true
+    },
+    {
+      "id": 4,
+      "type": "email",
+      "label": "Email",
+      "required": true
+    },
+    {
+      "id": 44,
+      "type": "phone",
+      "label": "Telefone",
+      "required": false
+    },
+    {
+      "id": 5,
+      "type": "address",
+      "label": "Localização",
+      "required": true,
+      "inputs": [
+        {
+          "name": "input_5.3",
+          "label": "Cidade"
+        },
+        {
+          "name": "input_5.4",
+          "label": "UF"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "section",
+      "label": "Escolha o Produto",
+      "required": false
+    },
+    {
+      "id": 7,
+      "type": "radio",
+      "label": "Produto",
+      "required": true,
+      "choices": [
+        {
+          "value": "Quiosque",
+          "name": "input_7",
+          "label": "Quiosque",
+          "image": null
+        },
+        {
+          "value": "Deck",
+          "name": "input_7",
+          "label": "Deck",
+          "image": null
+        },
+        {
+          "value": "Pergolado",
+          "name": "input_7",
+          "label": "Pergolado",
+          "image": null
+        },
+        {
+          "value": "Playground",
+          "name": "input_7",
+          "label": "Playground",
+          "image": null
+        },
+        {
+          "value": "Espaço Pet",
+          "name": "input_7",
+          "label": "Espaço Pet",
+          "image": null
+        },
+        {
+          "value": "Palha de Forração",
+          "name": "input_7",
+          "label": "Palha de Forração",
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "section",
+      "label": "Quiosque",
+      "required": false
+    },
+    {
+      "id": 10,
+      "type": "radio",
+      "label": "Situação",
+      "required": true,
+      "choices": [
+        {
+          "value": "Novo",
+          "name": "input_10",
+          "label": "Novo",
+          "image": null
+        },
+        {
+          "value": "Manutenção",
+          "name": "input_10",
+          "label": "Manutenção",
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "radio",
+      "label": "Tipo de Cobertura",
+      "required": false,
+      "choices": [
+        {
+          "value": "Sapê",
+          "name": "input_11",
+          "label": "Sapê",
+          "image": null
+        },
+        {
+          "value": "Palha Santa Fé",
+          "name": "input_11",
+          "label": "Palha Santa Fé",
+          "image": null
+        },
+        {
+          "value": "Piaçava",
+          "name": "input_11",
+          "label": "Piaçava",
+          "image": null
+        },
+        {
+          "value": "Telha Cerâmica",
+          "name": "input_11",
+          "label": "Telha Cerâmica",
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "radio",
+      "label": "Formato",
+      "required": false,
+      "choices": [
+        {
+          "value": "Cogumelo",
+          "name": "input_12",
+          "label": "Cogumelo",
+          "image": "/assets/uploads/2022/02/cogumelo.jpg"
+        },
+        {
+          "value": "Carrossel",
+          "name": "input_12",
+          "label": "Carrossel",
+          "image": "/assets/uploads/2022/02/carrossel.jpg"
+        },
+        {
+          "value": "Canto",
+          "name": "input_12",
+          "label": "Canto",
+          "image": "/assets/uploads/2022/02/canto.jpg"
+        },
+        {
+          "value": "Pirâmide",
+          "name": "input_12",
+          "label": "Pirâmide",
+          "image": "/assets/uploads/2022/02/piramide.jpg"
+        },
+        {
+          "value": "Quatro Águas",
+          "name": "input_12",
+          "label": "Quatro Águas",
+          "image": "/assets/uploads/2022/02/quatro_aguas.jpg"
+        },
+        {
+          "value": "Oval Dois Pés",
+          "name": "input_12",
+          "label": "Oval Dois Pés",
+          "image": "/assets/uploads/2022/02/oval.jpg"
+        },
+        {
+          "value": "Personalizado",
+          "name": "input_12",
+          "label": "Personalizado",
+          "image": "/assets/uploads/2022/02/quatro_aguas.jpg"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "radio",
+      "label": "Formato (Telha)",
+      "required": false,
+      "choices": [
+        {
+          "value": "Piramidal",
+          "name": "input_13",
+          "label": "Piramidal",
+          "image": "/assets/uploads/2022/02/piramidal.jpg"
+        },
+        {
+          "value": "Hexagonal",
+          "name": "input_13",
+          "label": "Hexagonal",
+          "image": "/assets/uploads/2022/02/hexagonal.jpg"
+        },
+        {
+          "value": "De canto telhas",
+          "name": "input_13",
+          "label": "De canto telhas",
+          "image": "/assets/uploads/2022/02/canto_telhas.jpg"
+        },
+        {
+          "value": "Piramidal 4 pés",
+          "name": "input_13",
+          "label": "Piramidal 4 pés",
+          "image": "/assets/uploads/2022/02/piramidal_4_pes.jpg"
+        },
+        {
+          "value": "Retangular",
+          "name": "input_13",
+          "label": "Retangular",
+          "image": "/assets/uploads/2022/02/retangular.jpg"
+        },
+        {
+          "value": "Personalizado",
+          "name": "input_13",
+          "label": "Personalizado",
+          "image": "/assets/uploads/2022/02/personalizado-2.jpg"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "text",
+      "label": "Lado (m)",
+      "required": false
+    },
+    {
+      "id": 15,
+      "type": "text",
+      "label": "Diâmetro (m)",
+      "required": false
+    },
+    {
+      "id": 16,
+      "type": "text",
+      "label": "Raio (m)",
+      "required": false
+    },
+    {
+      "id": 18,
+      "type": "text",
+      "label": "Largura (m)",
+      "required": false
+    },
+    {
+      "id": 19,
+      "type": "text",
+      "label": "Comprimento (m)",
+      "required": false
+    },
+    {
+      "id": 20,
+      "type": "radio",
+      "label": "Estrutura",
+      "required": false,
+      "choices": [
+        {
+          "value": "Eucalipto Roliço",
+          "name": "input_20",
+          "label": "Eucalipto Roliço",
+          "image": null
+        },
+        {
+          "value": "Madeira Aparelhada",
+          "name": "input_20",
+          "label": "Madeira Aparelhada",
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "type": "section",
+      "label": "Deck",
+      "required": false
+    },
+    {
+      "id": 23,
+      "type": "radio",
+      "label": "Tipo",
+      "required": false,
+      "choices": [
+        {
+          "value": "Contrapiso plano e horizontal",
+          "name": "input_23",
+          "label": "Contrapiso plano e horizontal",
+          "image": "/assets/uploads/2022/02/deck_refI52.jpg"
+        },
+        {
+          "value": "Contrapiso inclinado e irregular",
+          "name": "input_23",
+          "label": "Contrapiso inclinado e irregular",
+          "image": "/assets/uploads/2022/02/deck_refI50.jpg"
+        },
+        {
+          "value": "Gramado ou terra, plano e horizontal",
+          "name": "input_23",
+          "label": "Gramado ou terra, plano e horizontal",
+          "image": "/assets/uploads/2022/02/deck_refI53.jpg"
+        },
+        {
+          "value": "Gramado ou terra, inclinado",
+          "name": "input_23",
+          "label": "Gramado ou terra, inclinado",
+          "image": "/assets/uploads/2022/02/deck_refI51.jpg"
+        },
+        {
+          "value": "Suspenso",
+          "name": "input_23",
+          "label": "Suspenso",
+          "image": "/assets/uploads/2022/02/deck_08.jpg"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "type": "checkbox",
+      "label": "Deck Suspenso - Complementos",
+      "required": false,
+      "choices": [
+        {
+          "value": "com corpo",
+          "name": "input_27.1",
+          "label": "com corpo",
+          "image": "/assets/uploads/2022/02/deck_copo_mini_07.jpg"
+        },
+        {
+          "value": "fechamento vertical",
+          "name": "input_27.2",
+          "label": "fechamento vertical",
+          "image": "/assets/uploads/2022/02/deck_escada_copo_fechamento_06.jpg"
+        },
+        {
+          "value": "escada",
+          "name": "input_27.3",
+          "label": "escada",
+          "image": "/assets/uploads/2022/02/deck_escada_03.jpg"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "type": "text",
+      "label": "Largura",
+      "required": false
+    },
+    {
+      "id": 25,
+      "type": "text",
+      "label": "Comprimento",
+      "required": false
+    },
+    {
+      "id": 26,
+      "type": "text",
+      "label": "Altura",
+      "required": false
+    },
+    {
+      "id": 28,
+      "type": "section",
+      "label": "Pérgola",
+      "required": false
+    },
+    {
+      "id": 41,
+      "type": "radio",
+      "label": "Tipo de Pérgola",
+      "required": false,
+      "choices": [
+        {
+          "value": "Madeira Aparelhada",
+          "name": "input_41",
+          "label": "Madeira Aparelhada",
+          "image": "/assets/uploads/2022/02/pergola-madeira-aparelhada.jpg"
+        },
+        {
+          "value": "Eucalipto Roliço",
+          "name": "input_41",
+          "label": "Eucalipto Roliço",
+          "image": "/assets/uploads/2022/02/pergola-eucalipto-rolico.jpg"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "type": "text",
+      "label": "Largura (m)",
+      "required": false
+    },
+    {
+      "id": 30,
+      "type": "text",
+      "label": "Comprimento (m)",
+      "required": false
+    },
+    {
+      "id": 31,
+      "type": "section",
+      "label": "Playground",
+      "required": false
+    },
+    {
+      "id": 36,
+      "type": "checkbox",
+      "label": "Modelo",
+      "required": false,
+      "choices": [
+        {
+          "value": "Ref. G01",
+          "name": "input_36.1",
+          "label": "Ref. G01",
+          "image": "/assets/uploads/2022/02/G01-RenderII.jpg"
+        },
+        {
+          "value": "Ref. G03",
+          "name": "input_36.2",
+          "label": "Ref. G03",
+          "image": "/assets/uploads/2022/02/G03.jpg"
+        },
+        {
+          "value": "Ref. G09",
+          "name": "input_36.3",
+          "label": "Ref. G09",
+          "image": "/assets/uploads/2022/02/G09.jpg"
+        },
+        {
+          "value": "Ref. G101",
+          "name": "input_36.4",
+          "label": "Ref. G101",
+          "image": "/assets/uploads/2022/02/G101.jpg"
+        },
+        {
+          "value": "Ref. G102",
+          "name": "input_36.5",
+          "label": "Ref. G102",
+          "image": "/assets/uploads/2022/02/G102.jpg"
+        },
+        {
+          "value": "Ref. G103",
+          "name": "input_36.6",
+          "label": "Ref. G103",
+          "image": "/assets/uploads/2022/02/G103renderizadoII.jpg"
+        },
+        {
+          "value": "Ref. G12",
+          "name": "input_36.7",
+          "label": "Ref. G12",
+          "image": "/assets/uploads/2022/02/G12.jpg"
+        },
+        {
+          "value": "Ref. G13",
+          "name": "input_36.8",
+          "label": "Ref. G13",
+          "image": "/assets/uploads/2022/02/G13.jpg"
+        },
+        {
+          "value": "Ref. G17",
+          "name": "input_36.9",
+          "label": "Ref. G17",
+          "image": "/assets/uploads/2022/02/G17.jpg"
+        },
+        {
+          "value": "Ref. G18",
+          "name": "input_36.11",
+          "label": "Ref. G18",
+          "image": "/assets/uploads/2022/02/G18.jpg"
+        },
+        {
+          "value": "Ref. G19",
+          "name": "input_36.12",
+          "label": "Ref. G19",
+          "image": "/assets/uploads/2022/02/G19.jpg"
+        },
+        {
+          "value": "Ref. G20",
+          "name": "input_36.13",
+          "label": "Ref. G20",
+          "image": "/assets/uploads/2022/02/G20.jpg"
+        },
+        {
+          "value": "Ref. G21",
+          "name": "input_36.14",
+          "label": "Ref. G21",
+          "image": "/assets/uploads/2022/02/G21.jpg"
+        },
+        {
+          "value": "Ref. G22",
+          "name": "input_36.15",
+          "label": "Ref. G22",
+          "image": "/assets/uploads/2022/02/G22.jpg"
+        },
+        {
+          "value": "Ref. G25",
+          "name": "input_36.16",
+          "label": "Ref. G25",
+          "image": "/assets/uploads/2022/02/G25.jpg"
+        },
+        {
+          "value": "Ref. G26",
+          "name": "input_36.17",
+          "label": "Ref. G26",
+          "image": "/assets/uploads/2022/02/G26.jpg"
+        },
+        {
+          "value": "Ref. G27",
+          "name": "input_36.18",
+          "label": "Ref. G27",
+          "image": "/assets/uploads/2022/02/G27.jpg"
+        },
+        {
+          "value": "Ref. G30",
+          "name": "input_36.19",
+          "label": "Ref. G30",
+          "image": "/assets/uploads/2022/02/G30-RenderII.jpg"
+        },
+        {
+          "value": "Ref. G50",
+          "name": "input_36.21",
+          "label": "Ref. G50",
+          "image": "/assets/uploads/2022/02/G50RenderII.jpg"
+        },
+        {
+          "value": "Ref. G51",
+          "name": "input_36.22",
+          "label": "Ref. G51",
+          "image": "/assets/uploads/2022/02/G51.jpg"
+        },
+        {
+          "value": "Ref. G52",
+          "name": "input_36.23",
+          "label": "Ref. G52",
+          "image": "/assets/uploads/2022/02/G52.jpg"
+        },
+        {
+          "value": "Ref. G53",
+          "name": "input_36.24",
+          "label": "Ref. G53",
+          "image": "/assets/uploads/2022/02/G53renderII.jpg"
+        },
+        {
+          "value": "Ref. G55",
+          "name": "input_36.25",
+          "label": "Ref. G55",
+          "image": "/assets/uploads/2022/02/G55.jpg"
+        },
+        {
+          "value": "Ref. G56",
+          "name": "input_36.26",
+          "label": "Ref. G56",
+          "image": "/assets/uploads/2022/02/G56.jpg"
+        },
+        {
+          "value": "Ref. G57",
+          "name": "input_36.27",
+          "label": "Ref. G57",
+          "image": "/assets/uploads/2022/02/G57renderezidoII.jpg"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "type": "section",
+      "label": "Espaço Pet",
+      "required": false
+    },
+    {
+      "id": 38,
+      "type": "checkbox",
+      "label": "Espaço Pet",
+      "required": false,
+      "choices": [
+        {
+          "value": "Pet 01",
+          "name": "input_38.1",
+          "label": "Pet 01",
+          "image": "/assets/uploads/2022/02/Pet-01-Small.jpg"
+        },
+        {
+          "value": "Pet 02",
+          "name": "input_38.2",
+          "label": "Pet 02",
+          "image": "/assets/uploads/2022/02/Pet-02-Small.jpg"
+        },
+        {
+          "value": "Pet 03",
+          "name": "input_38.3",
+          "label": "Pet 03",
+          "image": "/assets/uploads/2022/02/Pet-03_saltador_pneu-Small.jpg"
+        },
+        {
+          "value": "Pet 04",
+          "name": "input_38.4",
+          "label": "Pet 04",
+          "image": "/assets/uploads/2022/02/Pet-04_gangorra-Small.jpg"
+        },
+        {
+          "value": "Pet 05",
+          "name": "input_38.5",
+          "label": "Pet 05",
+          "image": "/assets/uploads/2022/02/Pet-05_barra_salto-Small.jpg"
+        },
+        {
+          "value": "Pet 06",
+          "name": "input_38.6",
+          "label": "Pet 06",
+          "image": "/assets/uploads/2022/02/Pet-06_rampa-Small.jpg"
+        },
+        {
+          "value": "Pet 07",
+          "name": "input_38.7",
+          "label": "Pet 07",
+          "image": "/assets/uploads/2022/02/Pet-07_tunel-Small.jpg"
+        },
+        {
+          "value": "Pet 08",
+          "name": "input_38.8",
+          "label": "Pet 08",
+          "image": "/assets/uploads/2022/02/Pet-08_mesinhas-Small.jpg"
+        },
+        {
+          "value": "G23",
+          "name": "input_38.9",
+          "label": "G23",
+          "image": "/assets/uploads/2022/02/G23_sombrinha-Small.jpg"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "type": "section",
+      "label": "Palha de Forração",
+      "required": false
+    },
+    {
+      "id": 35,
+      "type": "section",
+      "label": "Detalhes",
+      "required": false
+    },
+    {
+      "id": 33,
+      "type": "textarea",
+      "label": "Observação",
+      "required": false
+    },
+    {
+      "id": 34,
+      "type": "fileupload",
+      "label": "Anexar arquivo",
+      "required": false
+    }
+  ]
+}

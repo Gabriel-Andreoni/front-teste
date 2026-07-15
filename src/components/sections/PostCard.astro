@@ -1,0 +1,73 @@
+---
+/**
+ * Blog archive card: featured image with category badge, title, excerpt
+ * and post meta.
+ */
+import Icon from '../common/Icon.astro';
+import { readPartial } from '../../utils/partials';
+
+interface Category { name: string; href: string }
+interface Props {
+  post: {
+    slug: string;
+    path: string;
+    title: string;
+    categories: Category[];
+    author: { name: string; href: string };
+    dateDisplay: string;
+    cardImage: string | null;
+    excerptFile: string | null;
+    contentFile: string;
+  };
+}
+const { post } = Astro.props;
+const excerptHtml = readPartial(post.excerptFile ?? post.contentFile);
+---
+<article class="group overflow-hidden rounded-xl border border-brand-100 bg-white shadow-sm transition-shadow duration-300 hover:shadow-card">
+  <div class="relative">
+    <a href={post.path} class="block aspect-[9/5] overflow-hidden bg-brand-100">
+      {post.cardImage && (
+        <img
+          width="900"
+          height="500"
+          src={post.cardImage}
+          alt={post.title}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      )}
+    </a>
+    <ul class="absolute left-4 top-4 flex flex-wrap gap-2">
+      {post.categories.map((c) => (
+        <li>
+          <a
+            href={c.href}
+            class="rounded-full bg-brand-500 px-3 py-1 font-accent text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-700"
+          >
+            {c.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="p-6">
+    <h2 class="font-display text-xl font-semibold leading-snug">
+      <a href={post.path} class="text-ink transition-colors hover:text-brand-600">{post.title}</a>
+    </h2>
+    <div class="prose prose-sm mt-3 line-clamp-3 max-w-none text-muted">
+      <Fragment set:html={excerptHtml} />
+    </div>
+    <ul class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-brand-100 pt-4 text-xs text-muted">
+      <li class="inline-flex items-center gap-1.5">
+        <Icon name="user" class="h-3.5 w-3.5 text-brand-500" />
+        <a href={post.author.href} class="transition-colors hover:text-brand-600">{post.author.name}</a>
+      </li>
+      <li class="inline-flex items-center gap-1.5">
+        <Icon name="calendar" class="h-3.5 w-3.5 text-brand-500" />
+        <a href={post.path} class="transition-colors hover:text-brand-600">{post.dateDisplay}</a>
+      </li>
+    </ul>
+  </div>
+</article>

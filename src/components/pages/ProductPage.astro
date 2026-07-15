@@ -1,0 +1,174 @@
+---
+/**
+ * Shared layout for the product/service pages (decks, pergolados,
+ * playgrounds, espaço pet, palhas, quiosques sub-pages, casas na árvore):
+ * banner, intro with sidebar navigation, optional feature rows, project
+ * gallery with lightbox and the shared CTA band.
+ *
+ * Content is extracted from the captured WordPress pages by
+ * scripts/extract-product-content.mjs into src/data/product-pages.json.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../layout/PageBanner.astro';
+import CtaBand from '../sections/CtaBand.astro';
+import Icon from '../common/Icon.astro';
+import productPages from '../../data/product-pages.json';
+import site from '../../data/site-metadata.json';
+
+interface Props {
+  page: {
+    slug: string;
+    path: string;
+    seo: any;
+    bannerTitle: string | null;
+    bannerSubtitle: string | null;
+  };
+}
+const { page } = Astro.props;
+
+const content = (productPages as Record<string, any>)[page.slug.replace('/', '__')];
+if (!content) throw new Error(`no extracted content for ${page.slug} — run scripts/extract-product-content.mjs`);
+
+/** Consistent related-page navigation (the original sidebar lists were
+ *  inconsistent, so each group gets a curated list). */
+const QUIOSQUES = [
+  { label: 'Quiosques de Sapê', href: '/quiosques/quiosques-sape/' },
+  { label: 'Quiosques de Telha', href: '/quiosques/quiosques-telha/' },
+  { label: 'Quiosques de Palha Santa Fé', href: '/quiosques/quiosques-palha/' },
+  { label: 'Quiosques Piaçava', href: '/quiosques/quiosques-piacava/' },
+];
+const PLAY = [
+  { label: 'Playgrounds', href: '/playgrounds/' },
+  { label: 'Casas na Árvore', href: '/casas-na-arvore/' },
+];
+const ALL = [
+  { label: 'Quiosques', href: '/quiosques/' },
+  { label: 'Playgrounds', href: '/playgrounds/' },
+  { label: 'Palhas de Forração', href: '/palhas-forracao/' },
+  { label: 'Espaço Pet', href: '/espaco-pet/' },
+  { label: 'Decks', href: '/decks/' },
+  { label: 'Pergolados', href: '/pergolados-madeira/' },
+];
+const RELATED: Record<string, { label: string; href: string }[]> = {
+  'quiosques/quiosques-sape': QUIOSQUES,
+  'quiosques/quiosques-telha': QUIOSQUES,
+  'quiosques/quiosques-palha': QUIOSQUES,
+  'quiosques/quiosques-piacava': QUIOSQUES,
+  playgrounds: PLAY,
+  'casas-na-arvore': PLAY,
+};
+const related = RELATED[page.slug] ?? ALL;
+---
+<BaseLayout seo={page.seo} path={page.path}>
+  <PageBanner title={page.bannerTitle ?? content.title} subtitle={page.bannerSubtitle} />
+
+  <!-- Intro: content + sidebar -->
+  <section class="container-site grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+    <div>
+      <h2 class="section-title">{content.title}</h2>
+      {content.heroImage && (
+        <img
+          src={content.heroImage.src}
+          alt={content.heroImage.alt}
+          loading="eager"
+          class="mt-8 w-full rounded-2xl object-cover shadow-card"
+        />
+      )}
+      <div class="prose prose-lg mt-8 max-w-none prose-headings:font-display prose-a:text-brand-600 prose-strong:text-ink">
+        {content.intro.map((html: string) => (
+          <Fragment set:html={html} />
+        ))}
+      </div>
+      {content.gallery.length > 0 && (
+        <a href="#galeria" class="btn-primary mt-8">
+          Ver Galeria de Projetos
+        </a>
+      )}
+    </div>
+
+    <aside class="space-y-8 lg:sticky lg:top-24 lg:self-start">
+      <nav aria-label="Páginas relacionadas" class="overflow-hidden rounded-xl border border-brand-100 bg-white shadow-sm">
+        <h2 class="bg-brand-950 px-6 py-4 font-display text-lg font-semibold text-white">Nossos Produtos</h2>
+        <ul class="divide-y divide-brand-100">
+          {related.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.href === page.path ? 'page' : undefined}
+                class={`flex items-center justify-between px-6 py-3.5 font-accent text-sm font-medium transition-colors hover:bg-brand-50 hover:text-brand-700 ${
+                  link.href === page.path ? 'bg-brand-50 text-brand-700' : 'text-ink-soft'
+                }`}
+              >
+                {link.label}
+                <Icon name="arrow-right" class="h-3 w-3 text-brand-400" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="rounded-xl bg-brand-100 p-6">
+        <h2 class="font-display text-lg font-semibold text-ink">Fale com a gente</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Projetos exclusivos e sob medida, do projeto ao acabamento. Solicite um orçamento sem compromisso.
+        </p>
+        <a href="/orcamento/" class="btn-primary mt-4 w-full">Solicitar Orçamento</a>
+        <a
+          href={`https://wa.me/${site.contact.whatsapp}`}
+          target="_blank"
+          rel="noopener"
+          class="btn mt-3 w-full border-2 border-whatsapp px-6 py-2.5 text-whatsapp hover:bg-whatsapp hover:text-white"
+        >
+          <Icon name="whatsapp" class="h-4 w-4" />
+          WhatsApp
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Feature rows -->
+  {content.features.length > 0 && (
+    <section class="bg-brand-50 py-16">
+      <div class="container-site space-y-16">
+        {content.features.map((f: any, i: number) => (
+          <div class={`grid items-center gap-10 lg:grid-cols-2 ${i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+            <img src={f.image.src} alt={f.image.alt || f.heading || ''} loading="lazy" class="w-full rounded-2xl object-cover shadow-card" />
+            <div>
+              {f.heading && <h3 class="font-display text-2xl font-semibold text-ink">{f.heading}</h3>}
+              {f.html && (
+                <div class="prose mt-4 max-w-none prose-strong:text-ink">
+                  <Fragment set:html={f.html} />
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Gallery -->
+  {content.gallery.length > 0 && (
+    <section id="galeria" class="container-site py-16">
+      <div class="text-center">
+        <span class="section-eyebrow">Projetos Realizados</span>
+        <h2 class="section-title">Galeria de Projetos</h2>
+      </div>
+      <div class="mt-10 columns-2 gap-4 md:columns-3 xl:columns-4 [&>a]:mb-4 [&>a]:block">
+        {content.gallery.map((item: any) => (
+          <a href={item.full} data-gallery={page.slug} class="group overflow-hidden rounded-lg" aria-label={item.alt || 'Ampliar imagem'}>
+            <img
+              src={item.thumb}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full rounded-lg transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,22 @@
+{
+  "name": "MV Quiosques",
+  "title": "MV Quiosques - Quiosques, Pergolados, Decks, Playgrounds",
+  "tagline": "Quiosques, Pergolados, Decks, Playgrounds",
+  "description": "Crie seu espaço dos sonhos! Quiosques, Pergolados, Decks, Playgrouds, Forração. Projetos exclusivos, manutenção e reforma. #QuiosquesDeMadeira",
+  "siteUrl": "https://www.mvquiosques.com.br",
+  "locale": "pt_BR",
+  "ogSiteName": "MV Quiosques - Pergolado, Deck, Playground, Espaço Pet, Forro Bambu e Palha",
+  "logo": "/assets/uploads/2022/02/selo-com-logo.png",
+  "logoTop": "/assets/uploads/2022/02/logo_top.png",
+  "favicon": "/assets/uploads/2023/06/icon-150x150-1.png",
+  "contact": {
+    "email": "mvquiosques@mvquiosques.com.br",
+    "phone": "(19) 3252-0250",
+    "whatsapp": "5519996084733",
+    "address": "Rua Dr. Eraldo Aurélio Franzese, 71, Valinhos - SP"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/mvquiosques",
+    "instagram": "https://www.instagram.com/mvquiosques/"
+  }
+}

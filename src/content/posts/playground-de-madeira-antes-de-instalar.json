@@ -1,0 +1,243 @@
+{
+  "slug": "playground-de-madeira-antes-de-instalar",
+  "path": "/playground-de-madeira-antes-de-instalar/",
+  "url": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/",
+  "seo": {
+    "title": "Playground de madeira antes de instalar? - MV Quiosques",
+    "description": "Descubra o que avaliar antes de instalar um playground de madeira. Veja cuidados com o solo, normas da ABNT e regras de segurança para o seu parquinho.",
+    "robots": "max-image-preview:large",
+    "canonical": "/playground-de-madeira-antes-de-instalar/",
+    "ogTitle": "Playground de madeira antes de instalar? - MV Quiosques",
+    "ogDescription": "Descubra o que avaliar antes de instalar um playground de madeira. Veja cuidados com o solo, normas da ABNT e regras de segurança para o seu parquinho.",
+    "ogImage": "/assets/uploads/2022/02/logo_top.png",
+    "ogType": "article",
+    "twitterCard": "summary_large_image",
+    "twitterTitle": "Playground de madeira antes de instalar? - MV Quiosques",
+    "twitterDescription": "Descubra o que avaliar antes de instalar um playground de madeira. Veja cuidados com o solo, normas da ABNT e regras de segurança para o seu parquinho.",
+    "twitterImage": "/assets/uploads/2022/02/logo_top.png",
+    "jsonld": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#blogposting",
+            "name": "Playground de madeira antes de instalar? - MV Quiosques",
+            "headline": "Playground de madeira antes de instalar?",
+            "author": {
+              "@id": "https://www.mvquiosques.com.br/author/walmor/#author"
+            },
+            "publisher": {
+              "@id": "https://www.mvquiosques.com.br/#organization"
+            },
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://www.mvquiosques.com.br/wp-content/uploads/2026/05/mvq_blg_1.jpeg",
+              "width": 1600,
+              "height": 748
+            },
+            "datePublished": "2026-05-25T13:57:45-03:00",
+            "dateModified": "2026-05-25T14:00:49-03:00",
+            "inLanguage": "pt-BR",
+            "mainEntityOfPage": {
+              "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#webpage"
+            },
+            "isPartOf": {
+              "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#webpage"
+            },
+            "articleSection": "Uncategorized"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#breadcrumblist",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://www.mvquiosques.com.br#listItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.mvquiosques.com.br",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://www.mvquiosques.com.br/category/uncategorized/#listItem",
+                  "name": "Uncategorized"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://www.mvquiosques.com.br/category/uncategorized/#listItem",
+                "position": 2,
+                "name": "Uncategorized",
+                "item": "https://www.mvquiosques.com.br/category/uncategorized/",
+                "nextItem": {
+                  "@type": "ListItem",
+                  "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#listItem",
+                  "name": "Playground de madeira antes de instalar?"
+                },
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://www.mvquiosques.com.br#listItem",
+                  "name": "Home"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#listItem",
+                "position": 3,
+                "name": "Playground de madeira antes de instalar?",
+                "previousItem": {
+                  "@type": "ListItem",
+                  "@id": "https://www.mvquiosques.com.br/category/uncategorized/#listItem",
+                  "name": "Uncategorized"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.mvquiosques.com.br/#organization",
+            "name": "MV Quiosques",
+            "description": "Pergolado, Deck, Playground, Espaço Pet, Forro Bambu e Palha",
+            "url": "https://www.mvquiosques.com.br/",
+            "telephone": "+551932520250",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.mvquiosques.com.br/wp-content/uploads/2022/02/logo-2.png",
+              "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#organizationLogo",
+              "width": 1054,
+              "height": 229
+            },
+            "image": {
+              "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#organizationLogo"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.mvquiosques.com.br/author/walmor/#author",
+            "url": "https://www.mvquiosques.com.br/author/walmor/",
+            "name": "Walmor Valverde",
+            "image": {
+              "@type": "ImageObject",
+              "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#authorImage",
+              "url": "https://secure.gravatar.com/avatar/14b7c0cd4aba9863a8d7ed73f4e4f5b8dc4cfd2a7c32e5df932f95da7ed87f0b?s=96&d=mm&r=g",
+              "width": 96,
+              "height": 96,
+              "caption": "Walmor Valverde"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#webpage",
+            "url": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/",
+            "name": "Playground de madeira antes de instalar? - MV Quiosques",
+            "description": "Descubra o que avaliar antes de instalar um playground de madeira. Veja cuidados com o solo, normas da ABNT e regras de segurança para o seu parquinho.",
+            "inLanguage": "pt-BR",
+            "isPartOf": {
+              "@id": "https://www.mvquiosques.com.br/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#breadcrumblist"
+            },
+            "author": {
+              "@id": "https://www.mvquiosques.com.br/author/walmor/#author"
+            },
+            "creator": {
+              "@id": "https://www.mvquiosques.com.br/author/walmor/#author"
+            },
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://www.mvquiosques.com.br/wp-content/uploads/2026/05/mvq_blg_1.jpeg",
+              "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#mainImage",
+              "width": 1600,
+              "height": 748
+            },
+            "primaryImageOfPage": {
+              "@id": "https://www.mvquiosques.com.br/playground-de-madeira-antes-de-instalar/#mainImage"
+            },
+            "datePublished": "2026-05-25T13:57:45-03:00",
+            "dateModified": "2026-05-25T14:00:49-03:00"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.mvquiosques.com.br/#website",
+            "url": "https://www.mvquiosques.com.br/",
+            "name": "MV Quiosques",
+            "alternateName": "MVQuiosques",
+            "description": "Pergolado, Deck, Playground, Espaço Pet, Forro Bambu e Palha",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "https://www.mvquiosques.com.br/#organization"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "bodyClass": "wp-singular post-template-default single single-post postid-3876 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-valla-progression wp-child-theme-valla-progression-child elementor-default elementor-kit-8",
+  "title": "Playground de madeira antes de instalar?",
+  "categories": [
+    {
+      "name": "Uncategorized",
+      "href": "/category/uncategorized/"
+    }
+  ],
+  "author": {
+    "name": "Walmor Valverde",
+    "href": "/author/walmor/"
+  },
+  "dateDisplay": "25/05/2026",
+  "dateArchive": "/2026/05/",
+  "datePublished": "2026-05-25T13:57:45-03:00",
+  "dateModified": "2026-05-25T14:00:49-03:00",
+  "bannerImage": "/assets/uploads/2026/05/mvq_blg_1-1400x748.jpeg",
+  "nav": {
+    "previous": {
+      "href": "/playground-de-madeira-e-normas-abnt/",
+      "title": "Playground de Madeira e Normas ABNT",
+      "image": "/assets/uploads/2026/05/PG-501-900x500.jpg"
+    },
+    "next": {
+      "href": "/playground-para-espaco-pequeno/",
+      "title": "Playground para Espaço Pequeno",
+      "image": "/assets/uploads/2026/05/play_pequeno-900x500.jpg"
+    }
+  },
+  "styles": [
+    "/wp-css/blocks/style-8480bc8d.css",
+    "/wp-css/blocks/wp-img-auto-sizes-contain-e30bfec6.css",
+    "/wp-css/blocks/classic-theme-styles-23e86280.css",
+    "/wp-css/blocks/filebird-block-filebird-gallery-style-300695c6.css",
+    "/wp-css/blocks/global-styles-04aaee61.css",
+    "/wp-css/blocks/valla-progression-customizer-7b3b190d.css",
+    "/wp-css/blocks/elementor-frontend-7e1362e9.css",
+    "/wp-css/blocks/style-e9276b41.css",
+    "/wp-css/blocks/ht-ctc-entry-animations-5d2453b9.css",
+    "/wp-css/blocks/ht-ctc-s7_1-8606904c.css"
+  ],
+  "links": [
+    "/wp-css/plugins_click-to-chat-for-whatsapp_new_inc_assets_css_main.css",
+    "/wp-css/f31ccede.css",
+    "/wp-css/plugins_all-in-one-seo-pack_dist_Lite_assets_css_table-of-contents_global.e90f6d47.css",
+    "/wp-css/plugins_contact-form-7_includes_css_styles.css",
+    "/wp-css/themes_valla-progression_style.css",
+    "/wp-css/themes_valla-progression-child_style.css",
+    "/wp-css/themes_valla-progression-child_style.css",
+    "/wp-css/google-fonts-2a7b53a3.css",
+    "/wp-css/themes_valla-progression_inc_fonts_font-awesome_css_font-awesome-5.css",
+    "/wp-css/themes_valla-progression_css_valla-progression-customizer.css",
+    "/wp-css/plugins_elementor_assets_css_frontend.min.css",
+    "/wp-css/plugins_sticky-header-effects-for-elementor_assets_css_she-header-style.css",
+    "/wp-css/plugins_boosted-elements-progression_assets_css_frontend.min.css",
+    "/wp-css/plugins_essential-addons-for-elementor-lite_assets_front-end_css_view_general.min.css",
+    "/wp-css/uploads_elementor_google-fonts_css_roboto.css",
+    "/wp-css/uploads_elementor_google-fonts_css_robotoslab.css",
+    "/wp-css/plugins_elementor_assets_css_widget-icon-list.min.css",
+    "/wp-css/plugins_elementor_assets_css_widget-icon-box.min.css",
+    "/wp-css/plugins_elementor_assets_css_widget-heading.min.css",
+    "/wp-css/plugins_elementor_assets_css_widget-social-icons.min.css",
+    "/wp-css/plugins_elementor_assets_css_conditionals_apple-webkit.min.css"
+  ],
+  "contentFile": "src/wp/posts/playground-de-madeira-antes-de-instalar.html",
+  "cardImage": "/assets/uploads/2026/05/mvq_blg_1-900x500.jpeg",
+  "excerptFile": "src/wp/excerpts/playground-de-madeira-antes-de-instalar.html"
+}

@@ -1,0 +1,97 @@
+---
+/**
+ * Site footer: logo + about text, service and institutional link lists,
+ * contact info and social icons, with a copyright bar underneath.
+ * Content mirrors the original Elementor footer (library section #31).
+ */
+import Icon from '../common/Icon.astro';
+import site from '../../data/site-metadata.json';
+import navigation from '../../data/navigation.json';
+---
+<footer class="bg-brand-950 text-brand-200">
+  <div class="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href="/" title="MV Quiosques" class="inline-block rounded-lg bg-white p-3">
+        <img src={site.logo} alt="MV Quiosques" class="h-10 w-auto" loading="lazy" />
+      </a>
+      <p class="mt-4 text-sm leading-relaxed text-brand-300">
+        Estamos na região de Campinas/SP, possuímos equipe especializada apta a realizar obras e projetos em todo o Brasil.
+      </p>
+    </div>
+
+    <nav aria-label="Explore">
+      <h2 class="mb-4 font-display text-lg font-semibold text-white">Explore</h2>
+      <ul class="space-y-2.5 text-sm">
+        {navigation.footer.services.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-brand-400">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Links institucionais">
+      <h2 class="mb-4 font-display text-lg font-semibold text-white">Links</h2>
+      <ul class="space-y-2.5 text-sm">
+        {navigation.footer.institutional.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-brand-400">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="mb-4 font-display text-lg font-semibold text-white">Contato</h2>
+      <ul class="space-y-3 text-sm">
+        <li class="flex items-start gap-3">
+          <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+          {site.contact.phone}
+        </li>
+        <li class="flex items-start gap-3">
+          <Icon name="envelope" class="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+          <a href={`mailto:${site.contact.email}`} class="break-all transition-colors hover:text-brand-400">
+            {site.contact.email}
+          </a>
+        </li>
+        <li class="flex items-start gap-3">
+          <Icon name="map-marker" class="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
+          R. Dr. Eraldo A. Franzese, 71 - Valinhos | SP
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-col items-center justify-between gap-4 py-5 sm:flex-row">
+      <p class="text-sm text-brand-300">© MV Quiosques – Todos os direitos reservados</p>
+      <div class="flex items-center gap-3">
+        <a
+          href={site.social.facebook}
+          target="_blank"
+          rel="noopener"
+          aria-label="Facebook"
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-brand-500 hover:text-white"
+        >
+          <Icon name="facebook" class="h-4 w-4" />
+        </a>
+        <a
+          href={site.social.instagram}
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram"
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-brand-500 hover:text-white"
+        >
+          <Icon name="instagram" class="h-4 w-4" />
+        </a>
+        <a
+          href={`mailto:${site.contact.email}`}
+          aria-label="E-mail"
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-brand-500 hover:text-white"
+        >
+          <Icon name="envelope" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

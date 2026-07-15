@@ -1,0 +1,32 @@
+---
+/**
+ * /quiosques/ overview page: banner + the six product lines grid + CTA.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../layout/PageBanner.astro';
+import ServiceCard from '../sections/ServiceCard.astro';
+import CtaBand from '../sections/CtaBand.astro';
+import { services } from '../../data/services';
+
+interface Props {
+  page: { path: string; seo: any; bannerTitle: string | null; bannerSubtitle: string | null };
+}
+const { page } = Astro.props;
+
+// on the overview page, the "Quiosques" card should lead to a concrete
+// product page instead of linking to itself
+const items = services.map((s) => (s.href === '/quiosques/' ? { ...s, href: '/quiosques/quiosques-sape/' } : s));
+---
+<BaseLayout seo={page.seo} path={page.path}>
+  <PageBanner title={page.bannerTitle ?? 'Quiosques'} subtitle={page.bannerSubtitle} />
+  <section class="bg-brand-50 py-16">
+    <div class="container-site">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((s) => (
+          <ServiceCard service={s} />
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

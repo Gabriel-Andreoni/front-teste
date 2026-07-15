@@ -1,0 +1,20 @@
+---
+/**
+ * Floating WhatsApp button linking to wa.me (replaces the "Click to Chat"
+ * plugin widget).
+ */
+import Icon from '../common/Icon.astro';
+import site from '../../data/site-metadata.json';
+---
+<a
+  href={`https://wa.me/${site.contact.whatsapp}`}
+  target="_blank"
+  rel="noopener"
+  aria-label="Fale conosco no WhatsApp"
+  class="group fixed bottom-12 right-4 z-40 flex items-center gap-0 rounded-full bg-whatsapp p-3.5 text-white shadow-card transition-all duration-200 hover:scale-105 hover:bg-[#00d34d]"
+>
+  <Icon name="whatsapp" class="h-6 w-6" />
+  <span class="max-w-0 overflow-hidden whitespace-nowrap font-accent text-sm font-semibold transition-all duration-300 group-hover:ml-2 group-hover:max-w-32">
+    WhatsApp
+  </span>
+</a>

@@ -1,0 +1,128 @@
+---
+/**
+ * Single blog post layout: title banner over the featured image, article
+ * content (typography plugin), blog sidebar and previous/next navigation.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/layout/Sidebar.astro';
+import Icon from '../components/common/Icon.astro';
+import { readPartial } from '../utils/partials';
+import type { SeoData } from '../components/common/Seo.astro';
+
+interface Category { name: string; href: string }
+interface NavEntry { href: string; title: string; image: string | null }
+interface Props {
+  post: {
+    slug: string;
+    path: string;
+    seo: SeoData;
+    title: string;
+    categories: Category[];
+    author: { name: string; href: string };
+    dateDisplay: string;
+    dateArchive: string;
+    bannerImage: string | null;
+    nav: { previous?: NavEntry; next?: NavEntry };
+    contentFile: string;
+  };
+}
+const { post } = Astro.props;
+const contentHtml = readPartial(post.contentFile);
+---
+<BaseLayout seo={post.seo} path={post.path}>
+  <!-- Title banner over the featured image -->
+  <div class="relative flex min-h-[340px] items-end overflow-hidden bg-ink sm:min-h-[420px]">
+    {post.bannerImage && (
+      <img
+        src={post.bannerImage}
+        alt=""
+        class="absolute inset-0 h-full w-full object-cover opacity-60"
+        loading="eager"
+        fetchpriority="high"
+      />
+    )}
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20"></div>
+    <div class="container-site relative py-14">
+      <ul class="mb-4 flex flex-wrap gap-2">
+        {post.categories.map((c) => (
+          <li>
+            <a
+              href={c.href}
+              class="rounded-full bg-brand-500 px-3 py-1 font-accent text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-700"
+            >
+              {c.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h1 class="max-w-4xl font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">{post.title}</h1>
+      <ul class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-brand-200">
+        <li class="inline-flex items-center gap-2">
+          <Icon name="user" class="h-4 w-4 text-brand-400" />
+          <a href={post.author.href} class="transition-colors hover:text-white">{post.author.name}</a>
+        </li>
+        <li class="inline-flex items-center gap-2">
+          <Icon name="calendar" class="h-4 w-4 text-brand-400" />
+          <a href={post.dateArchive} class="transition-colors hover:text-white">{post.dateDisplay}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Article + sidebar -->
+  <div class="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+    <article class="prose prose-lg max-w-none prose-headings:font-display prose-headings:text-ink prose-a:text-brand-600 prose-a:no-underline hover:prose-a:underline prose-strong:text-ink">
+      <Fragment set:html={contentHtml} />
+    </article>
+    <Sidebar />
+  </div>
+
+  <!-- Previous / next post -->
+  {(post.nav.previous || post.nav.next) && (
+    <nav aria-label="Outros posts" class="grid sm:grid-cols-2">
+      {post.nav.previous ? (
+        <a href={post.nav.previous.href} class="group relative flex min-h-44 items-center overflow-hidden bg-brand-950 p-8">
+          {post.nav.previous.image && (
+            <img
+              src={post.nav.previous.image}
+              alt=""
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-30 transition-all duration-500 group-hover:scale-105 group-hover:opacity-20"
+            />
+          )}
+          <div class="relative">
+            <p class="mb-2 inline-flex items-center gap-2 font-accent text-xs font-semibold uppercase tracking-[0.2em] text-brand-400">
+              <Icon name="arrow-left" class="h-3.5 w-3.5" />
+              Post anterior
+            </p>
+            <p class="font-display text-xl font-semibold text-white">{post.nav.previous.title}</p>
+          </div>
+        </a>
+      ) : (
+        <div class="hidden bg-brand-950 sm:block"></div>
+      )}
+      {post.nav.next && (
+        <a
+          href={post.nav.next.href}
+          class="group relative flex min-h-44 items-center justify-end overflow-hidden bg-brand-950 p-8 text-right"
+        >
+          {post.nav.next.image && (
+            <img
+              src={post.nav.next.image}
+              alt=""
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-30 transition-all duration-500 group-hover:scale-105 group-hover:opacity-20"
+            />
+          )}
+          <div class="relative">
+            <p class="mb-2 inline-flex items-center gap-2 font-accent text-xs font-semibold uppercase tracking-[0.2em] text-brand-400">
+              Próximo post
+              <Icon name="arrow-right" class="h-3.5 w-3.5" />
+            </p>
+            <p class="font-display text-xl font-semibold text-white">{post.nav.next.title}</p>
+          </div>
+        </a>
+      )}
+    </nav>
+  )}
+</BaseLayout>

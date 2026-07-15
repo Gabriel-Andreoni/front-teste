@@ -1,0 +1,25 @@
+---
+/** Shared call-to-action band used at the bottom of product pages. */
+import Icon from '../common/Icon.astro';
+import site from '../../data/site-metadata.json';
+---
+<section class="bg-brand-950">
+  <div class="container-site flex flex-col items-center gap-6 py-16 text-center lg:flex-row lg:justify-between lg:text-left">
+    <div>
+      <h2 class="font-display text-2xl font-semibold text-white sm:text-3xl">Vamos construir o seu projeto?</h2>
+      <p class="mt-2 text-brand-300">Solicite um orçamento sem compromisso — projetos exclusivos e sob medida.</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="/orcamento/" class="btn-primary">Solicitar Orçamento</a>
+      <a
+        href={`https://wa.me/${site.contact.whatsapp}`}
+        target="_blank"
+        rel="noopener"
+        class="btn inline-flex border-2 border-whatsapp px-6 py-3 text-whatsapp hover:bg-whatsapp hover:text-white"
+      >
+        <Icon name="whatsapp" class="h-4 w-4" />
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>

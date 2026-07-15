@@ -1,0 +1,56 @@
+---
+/**
+ * Reusable SEO head block. Mirrors the metadata AIOSEO emitted on the
+ * original WordPress site (title, description, canonical, Open Graph,
+ * Twitter cards, robots and JSON-LD structured data).
+ */
+import site from '../../data/site-metadata.json';
+
+export interface SeoData {
+  title: string;
+  description?: string | null;
+  robots?: string | null;
+  canonical?: string | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: string | null;
+  ogType?: string | null;
+  twitterCard?: string | null;
+  twitterTitle?: string | null;
+  twitterDescription?: string | null;
+  twitterImage?: string | null;
+  jsonld?: unknown[];
+}
+
+interface Props { seo: SeoData; path: string }
+const { seo, path } = Astro.props;
+
+const abs = (u: string | null | undefined) =>
+  u ? (u.startsWith('http') ? u : site.siteUrl + u) : null;
+const canonical = abs(seo.canonical ?? path);
+const ogImage = abs(seo.ogImage);
+const twImage = abs(seo.twitterImage ?? seo.ogImage);
+---
+<title>{seo.title}</title>
+{seo.description && <meta name="description" content={seo.description} />}
+<meta name="robots" content={seo.robots ?? 'max-image-preview:large'} />
+{canonical && <link rel="canonical" href={canonical} />}
+<meta property="og:locale" content={site.locale} />
+<meta property="og:site_name" content={site.ogSiteName} />
+{seo.ogType && <meta property="og:type" content={seo.ogType} />}
+<meta property="og:title" content={seo.ogTitle ?? seo.title} />
+{(seo.ogDescription ?? seo.description) && (
+  <meta property="og:description" content={seo.ogDescription ?? seo.description} />
+)}
+<meta property="og:url" content={abs(path)} />
+{ogImage && <meta property="og:image" content={ogImage} />}
+{ogImage && <meta property="og:image:secure_url" content={ogImage} />}
+<meta name="twitter:card" content={seo.twitterCard ?? 'summary_large_image'} />
+<meta name="twitter:title" content={seo.twitterTitle ?? seo.ogTitle ?? seo.title} />
+{(seo.twitterDescription ?? seo.description) && (
+  <meta name="twitter:description" content={seo.twitterDescription ?? seo.description} />
+)}
+{twImage && <meta name="twitter:image" content={twImage} />}
+{(seo.jsonld ?? []).map((block) => (
+  <script type="application/ld+json" set:html={JSON.stringify(block)} />
+))}

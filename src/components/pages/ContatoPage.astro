@@ -1,0 +1,138 @@
+---
+/**
+ * /contato/ — contact page: form (originally Contact Form 7; submission is
+ * intercepted client-side, no backend), contact info cards and the map.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../layout/PageBanner.astro';
+import Icon from '../common/Icon.astro';
+import site from '../../data/site-metadata.json';
+
+interface Props {
+  page: { path: string; seo: any; bannerTitle: string | null; bannerSubtitle: string | null };
+}
+const { page } = Astro.props;
+
+const mapSrc =
+  'https://www.google.com/maps?q=' + encodeURIComponent(site.contact.address) + '&output=embed';
+---
+<BaseLayout seo={page.seo} path={page.path}>
+  <PageBanner title={page.bannerTitle ?? 'Contato'} subtitle={page.bannerSubtitle} />
+
+  <section class="container-site grid gap-12 py-16 lg:grid-cols-2 lg:gap-16">
+    <!-- Form -->
+    <div>
+      <span class="section-eyebrow">Como Podemos Ajudar?</span>
+      <h2 class="section-title">Entre em Contato<br />Será um Prazer Atendê-lo</h2>
+
+      <form method="post" action={page.path} data-static-form class="mt-8 space-y-5" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="form-label" for="contato-nome">Nome *</label>
+            <input id="contato-nome" type="text" name="nome" maxlength="400" required placeholder="Seu nome" class="form-input" />
+          </div>
+          <div>
+            <label class="form-label" for="contato-email">E-mail *</label>
+            <input id="contato-email" type="email" name="email" maxlength="400" required placeholder="Email" class="form-input" />
+          </div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="form-label" for="contato-assunto">Assunto</label>
+            <input id="contato-assunto" type="text" name="assunto" maxlength="400" placeholder="Assunto" class="form-input" />
+          </div>
+          <div>
+            <label class="form-label" for="contato-fone">Telefone / Celular</label>
+            <input id="contato-fone" type="tel" name="fone" maxlength="400" placeholder="Telefone / Celular" class="form-input" />
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="contato-mensagem">Mensagem</label>
+          <textarea id="contato-mensagem" name="your-message" rows="8" maxlength="2000" placeholder="Mensagem" class="form-input"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Enviar a Mensagem</button>
+      </form>
+    </div>
+
+    <!-- Contact info -->
+    <div class="space-y-6 lg:pt-16">
+      <div class="flex items-start gap-5 rounded-xl bg-brand-100 p-6">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+          <Icon name="phone" class="h-5 w-5" />
+        </span>
+        <div>
+          <h3 class="font-display text-lg font-semibold text-ink">Ligue agora</h3>
+          <p class="mt-1 text-muted">{site.contact.phone}</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-5 rounded-xl bg-brand-100 p-6">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+          <Icon name="envelope" class="h-5 w-5" />
+        </span>
+        <div>
+          <h3 class="font-display text-lg font-semibold text-ink">E-mail</h3>
+          <a href={`mailto:${site.contact.email}`} class="mt-1 block break-all text-muted transition-colors hover:text-brand-600">
+            {site.contact.email}
+          </a>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-5 rounded-xl bg-brand-100 p-6">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+          <Icon name="map-marker" class="h-5 w-5" />
+        </span>
+        <div>
+          <h3 class="font-display text-lg font-semibold text-ink">Endereço</h3>
+          <p class="mt-1 text-muted">R. Dr. Eraldo A. Franzese, 71 - Valinhos/SP</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pl-1">
+        <a
+          href={site.social.facebook}
+          target="_blank"
+          rel="noopener"
+          aria-label="Facebook"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition-colors hover:bg-brand-500"
+        >
+          <Icon name="facebook" class="h-4 w-4" />
+        </a>
+        <a
+          href={site.social.instagram}
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition-colors hover:bg-brand-500"
+        >
+          <Icon name="instagram" class="h-4 w-4" />
+        </a>
+        <a
+          href={`mailto:${site.contact.email}`}
+          aria-label="E-mail"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition-colors hover:bg-brand-500"
+        >
+          <Icon name="envelope" class="h-4 w-4" />
+        </a>
+        <a
+          href={`https://wa.me/${site.contact.whatsapp}`}
+          target="_blank"
+          rel="noopener"
+          aria-label="WhatsApp"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-950 text-white transition-colors hover:bg-whatsapp"
+        >
+          <Icon name="whatsapp" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <iframe
+    src={mapSrc}
+    title="Mapa: MV Quiosques em Valinhos/SP"
+    class="h-[420px] w-full border-0"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+  ></iframe>
+</BaseLayout>

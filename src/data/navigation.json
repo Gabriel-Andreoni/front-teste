@@ -1,0 +1,40 @@
+{
+  "main": [
+    { "label": "A Empresa", "href": "/empresa/" },
+    {
+      "label": "Quiosques",
+      "href": "#",
+      "children": [
+        { "label": "Quiosques de Sapê", "href": "/quiosques/quiosques-sape/" },
+        { "label": "Quiosques de Telha", "href": "/quiosques/quiosques-telha/" },
+        { "label": "Quiosques de Palha Santa Fé", "href": "/quiosques/quiosques-palha/" },
+        { "label": "Quiosques Piaçava", "href": "/quiosques/quiosques-piacava/" }
+      ]
+    },
+    { "label": "Playgrounds", "href": "/playgrounds/" },
+    { "label": "Palhas de Forração", "href": "/palhas-forracao/" },
+    { "label": "Espaço Pet", "href": "/espaco-pet/" },
+    { "label": "Decks", "href": "/decks/" },
+    { "label": "Pergolados", "href": "/pergolados-madeira/" }
+  ],
+  "topbar": [
+    { "label": "mvquiosques@mvquiosques.com.br", "href": "mailto:mvquiosques@mvquiosques.com.br", "icon": "envelope" },
+    { "label": "Rua Dr. Eraldo Aurélio Franzese, 71, Valinhos - SP", "href": "/contato/", "icon": "map-marker-alt" }
+  ],
+  "cta": { "label": "Orçamento", "href": "/orcamento/" },
+  "footer": {
+    "services": [
+      { "label": "Quiosques", "href": "/quiosques/" },
+      { "label": "Playgrounds", "href": "/playgrounds/" },
+      { "label": "Palhas de Forração", "href": "/palhas-forracao/" },
+      { "label": "Espaço Pet", "href": "/espaco-pet/" },
+      { "label": "Decks", "href": "/decks/" },
+      { "label": "Pergolados", "href": "/pergolados-madeira/" }
+    ],
+    "institutional": [
+      { "label": "A Empresa", "href": "/empresa/" },
+      { "label": "Orçamento", "href": "/orcamento/" },
+      { "label": "Contato", "href": "/contato/" }
+    ]
+  }
+}
